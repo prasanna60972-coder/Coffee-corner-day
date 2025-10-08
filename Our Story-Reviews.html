@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story & Reviews</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            margin: 0;
+            padding: 0;
+            background-image: url('asset/coffee-background.jpg');
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 32px;
+        }
+        h1 {
+            color: #8B4513;
+            margin-bottom: 16px;
+        }
+        .story {
+            margin-bottom: 32px;
+        }
+        .reviews {
+            margin-top: 24px;
+        }
+        .review {
+            background: #f0e6e6;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .review strong {
+            color: #6d4c41;
+        }
+        #add-review {
+            margin-top: 24px;
+            display: flex;
+            gap: 8px;
+        }
+        #add-review input, #add-review textarea {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        #add-review button {
+            background: #8B4513;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Our Story</h1>
+        <div class="story">
+            <p>
+                Welcome to Cafe Coffee Day! Founded in 2000, our cafe has been a cozy corner for coffee lovers and friends to gather, relax, and enjoy delicious brews. Our passion for quality coffee and warm hospitality has made us a favorite spot in the community. Whether you're here for a quick espresso or a long chat over cappuccino, we promise a memorable experience every time.
+            </p>
+        </div>
+        <h2>Customer Reviews</h2>
+        <div class="reviews" id="reviews">
+            <div class="review">
+                <strong>Priya S:</strong> "Absolutely love the ambience and the coffee! The staff is always friendly."
+            </div>
+            <div class="review">
+                <strong>Rahul M:</strong> "Best place to hang out with friends. Their cold coffee is a must-try!"
+            </div>
+            <div class="review">
+                <strong>Anita K:</strong> "A cozy spot with great snacks and desserts. Highly recommended!"
+            </div>
+        </div>
+        <form id="add-review">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <textarea id="comment" placeholder="Your Review" required></textarea>
+            <button type="submit">Add Review</button>
+        </form><br><br>
+       <center style="font-family: sans-serif; font-size: 11px;"> Click here back to <a href="Index.html">Home Page</a></center>
+    </div>
+    <script>
+        const addReviewForm = document.getElementById('add-review');
+        const reviewsDiv = document.getElementById('reviews');
+
+        // Array to store customer reviews
+        const customerReviews = [
+            { name: "Priya S", comment: "Absolutely love the ambience and the coffee! The staff is always friendly." },
+            { name: "Rahul M", comment: "Best place to hang out with friends. Their cold coffee is a must-try!" },
+            { name: "Anita K", comment: "A cozy spot with great snacks and desserts. Highly recommended!" }
+        ];
+
+        // Function to render reviews from the array
+        function renderReviews() {
+            reviewsDiv.innerHTML = "";
+            customerReviews.forEach(review => {
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'review';
+                reviewDiv.innerHTML = `<strong>${review.name}:</strong> "${review.comment}"`;
+                reviewsDiv.appendChild(reviewDiv);
+            });
+        }
+
+        // Initial render
+        renderReviews();
+
+        addReviewForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const comment = document.getElementById('comment').value.trim();
+            if (name && comment) {
+                customerReviews.push({ name, comment });
+                // Append only the new review using innerHTML +=
+                reviewsDiv.innerHTML += `<div class="review"><strong>${name}:</strong> "${comment}"</div>`;
+                addReviewForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>

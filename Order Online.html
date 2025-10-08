@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online</title>
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 32px;
+            color: #7b3f00;
+            font-size: 2rem;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            margin: 32px auto;
+            padding: 32px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        select.form-control {
+            font-size: 1rem;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        button.btn {
+            font-size: 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background: #7b3f00;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #a0522d;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: #b71c1c;
+        }
+
+        .list-group-item {
+            background: #f9f9f9;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: #333;
+            border: none;
+        }
+
+        h2 {
+            color: #7b3f00;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            color: #333;
+            font-size: 1.1rem;
+            margin-top: 16px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px 4px;
+                margin: 12px auto;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+    integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"
+    integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+"
+    crossorigin="anonymous"></script>
+
+<body>
+    <h1>Order Now</h1>
+
+    <div class="container mt-5">
+        <div id="order-message" style="display:none;" class="alert alert-success mt-2"></div>
+        <div class="form-group">
+            <label for="menu-item">Select Item:</label>
+            <select id="menu-item" class="form-control mb-2">
+                <option value="Cappuccino" data-price="120">Cappuccino - ₹120</option>
+                <option value="Espresso" data-price="100">Espresso - ₹100</option>
+                <option value="Latte" data-price="130">Latte - ₹130</option>
+                <option value="Mocha" data-price="140">Mocha - ₹140</option>
+                <option value="Black Coffee" data-price="90">Black Coffee - ₹90</option>
+                <option value="Cold Coffee" data-price="150">Cold Coffee - ₹150</option>
+                <option value="Iced Americano" data-price="110">Iced Americano - ₹110</option>
+                <option value="Iced Latte" data-price="130">Iced Latte - ₹130</option>
+                <option value="Iced Mocha" data-price="140">Iced Mocha - ₹140</option>
+                <option value="Caramel Macchiato" data-price="160">Caramel Macchiato - ₹160</option>
+                <option value="Vanilla Latte" data-price="150">Vanilla Latte - ₹150</option>
+                <option value="Hazelnut Latte" data-price="150">Hazelnut Latte - ₹150</option>
+                <option value="Flat White" data-price="130">Flat White - ₹130</option>
+                <option value="Cortado" data-price="120">Cortado - ₹120</option>
+                <option value="Affogato" data-price="140">Affogato - ₹140</option>
+                <option value="Turkish Coffee" data-price="160">Turkish Coffee - ₹  160</option>
+                <option value="Irish Coffee" data-price="180">Irish Coffee - ₹180</option>  
+                <option value="Matcha Latte" data-price="150">Matcha Latte - ₹150</option>  
+                <option value="Lemon Green Coffee" data-price="120">Lemon Green Coffee - ₹120</option>
+                <option value="Icead Chai Latte" data-price="100">Icead Chai Latte - ₹100</option>
+                <option value="Signature Cold Coffee" data-price="130">Signature Cold Coffee - ₹130</option>
+                <option value="Green Tea" data-price="140">Green Tea - ₹140</option>
+                <option value="Hot Chai Latte" data-price="90">Hot Chai Latte - ₹90</option>
+                <option value="Red Velvet Cake" data-price="120">Red Velvet Cake- ₹120</option>
+                <option value="Hazelnut Brownie" data-price="100">Hazelnut Brownie - ₹100</option>
+                <option value="Signature Choco Fantasy" data-price="130">Signature Choco Fantasy - ₹130</option>
+                <option value="Butterscotch Crunch Cake" data-price="140">Butterscotch Crunch Cake - ₹140</option>
+                <option value="Chochlate Ice Cream" data-price="90">Chochlate Ice Cream - ₹90</option>
+            </select>
+            <button id="order-btn" class="btn btn-primary">Add to Cart</button>
+            <button id="place-order-btn" class="btn btn-success ml-2">Place Order</button>
+        </div>
+        <h2>Your Cart</h2>
+        <ul id="cart-list" class="list-group mb-3"></ul>
+        <h3>Total: ₹<span id="cart-total">0.00</span></h3>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const menu = document.getElementById('menu-item');
+            const orderBtn = document.getElementById('order-btn');
+            const placeOrderBtn = document.getElementById('place-order-btn');
+            const cartList = document.getElementById('cart-list');
+            const totalSpan = document.getElementById('cart-total');
+            const orderMsg = document.getElementById('order-message');
+            let cart = [];
+
+            function updateCart() {
+                cartList.innerHTML = '';
+                let total = 0;
+                cart.forEach((itemObj, idx) => {
+                    const li = document.createElement('li');
+                    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                    li.innerHTML = `${itemObj.item} - ₹${itemObj.price.toFixed(2)} <button class="btn btn-danger btn-sm delete-cart">Delete</button>`;
+                    cartList.appendChild(li);
+                    total += itemObj.price;
+                    li.querySelector('.delete-cart').addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        cart.splice(idx, 1); // pop if last, splice for index
+                        updateCart();
+                        totalSpan.textContent = total - itemObj.price;
+                    });
+                });
+                totalSpan.textContent = total.toFixed(2);
+            }
+
+            orderBtn.addEventListener('click', function () {
+                const selected = menu.options[menu.selectedIndex];
+                const item = selected.value;
+                const price = parseFloat(selected.getAttribute('data-price'));
+                cart.push({ item, price }); // push to array
+                updateCart();
+
+                // Show 'Added to cart' message in green below cart
+                orderMsg.textContent = 'Added to cart';
+                orderMsg.classList.remove('alert-danger');
+                orderMsg.classList.add('alert-success');
+                orderMsg.style.display = 'block';
+                setTimeout(function () {
+                    orderMsg.style.display = 'none';
+                }, 1500);
+            });
+
+            placeOrderBtn.addEventListener('click', function () {
+                if (cart.length === 0) {
+                    orderMsg.textContent = 'Your cart is empty! Please add items before placing an order.';
+                    orderMsg.classList.remove('alert-success');
+                    orderMsg.classList.add('alert-danger');
+                    orderMsg.style.display = 'block';
+                    setTimeout(function () {
+                        orderMsg.style.display = 'none';
+                        orderMsg.classList.remove('alert-danger');
+                        orderMsg.classList.add('alert-success');
+                    }, 2000);
+                } else {
+                    orderMsg.textContent = 'Order placed successfully!';
+                    orderMsg.classList.remove('alert-danger');
+                    orderMsg.classList.add('alert-success');
+                    orderMsg.style.display = 'block';
+                    setTimeout(function () {
+                        orderMsg.style.display = 'none';
+                        window.location.href = 'Our Menu.html';
+                    }, 2000);
+                    cart = [];
+                    updateCart();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
